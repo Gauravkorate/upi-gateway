@@ -561,7 +561,16 @@ if ($method === 'POST' && ! $error) {
 
                     return;
                 }
-            } catch (Throwable) {
+                        } catch (Throwable $e) {
+                $dbErrMessage = trim(preg_replace('/\s+/', ' ', $e->getMessage()));
+                if ($dbPassword !== '') {
+                    $dbErrMessage = str_replace($dbPassword, '[redacted]', $dbErrMessage);
+                }
+                error_log('[UPI Gateway installer] Database setup error: '.json_encode([
+                    'exception' => get_class($e),
+                    'code' => $e->getCode(),
+                    'message' => mb_substr($dbErrMessage, 0, 1000),
+                ], JSON_UNESCAPED_SLASHES));
                 $error = 'Could not connect to the database with the provided credentials. Check database name, username, password and host in cPanel.';
             }
         }
