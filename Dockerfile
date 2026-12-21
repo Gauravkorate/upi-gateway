@@ -3,6 +3,7 @@ FROM php:8.3-apache
 
 # Install Laravel-required PHP extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     libzip-dev \
     libcurl4-openssl-dev \
     libonig-dev \
