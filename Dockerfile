@@ -57,4 +57,4 @@ RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
 
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+CMD ["sh", "-c", "if [ -n \"$APP_KEY\" ] && [ -n \"$DB_HOST\" ]; then touch /var/www/html/.env /var/www/html/storage/installed && chown www-data:www-data /var/www/html/.env /var/www/html/storage/installed && chmod 600 /var/www/html/.env /var/www/html/storage/installed; fi && exec apache2-foreground"]
