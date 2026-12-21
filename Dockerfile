@@ -41,11 +41,13 @@ RUN test -f vendor/autoload.php \
     && test -f public/index.php
 
 # Prepare writable Laravel directories
+# Prepare writable Laravel directories
 RUN mkdir -p storage/framework/cache \
     storage/framework/sessions \
     storage/framework/views \
     storage/logs \
     bootstrap/cache \
+    && chown www-data:www-data /var/www/html \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwX storage bootstrap/cache
 
